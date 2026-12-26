@@ -1,0 +1,66 @@
+﻿
+# Python environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# Temporary files and backups
+*.bak
+*.backup
+*.tmp
+*.temp
+*.log
+*.before_*
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# Local datasets
+dataset/
+datasets/
+PothRGBD/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Generated verification outputs
+verification.json
+TEST_RESULTS.md
+
+# Model weights other than approved checkpoints
+*.pth
+*.pt
+*.ckpt
+
+!original_model/checkpoints/best_model.pth
+!original_model/checkpoints/best_seg_model.pth
+

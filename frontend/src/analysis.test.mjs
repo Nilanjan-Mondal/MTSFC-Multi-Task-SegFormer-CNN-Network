@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {decodeBytes,decodeFloats,npy,csvRows,color} from './analysis.js';
+const mask=new Uint8Array([0,1,1,0]);
+assert.deepEqual(decodeBytes(Buffer.from(mask).toString('base64')),mask);
+const depth=new Float32Array([NaN,50.125,77.5,NaN]);
+const encoded=Buffer.from(depth.buffer).toString('base64');
+const decoded=decodeFloats(encoded);
+assert.deepEqual(new Uint8Array(decoded.buffer),new Uint8Array(depth.buffer));
+const serialized=npy(decoded,2),view=new DataView(serialized.buffer);
+const offset=10+view.getUint16(8,true);
+assert.equal(serialized[0],147);
+assert.deepEqual(new Uint8Array(serialized.buffer,offset),new Uint8Array(depth.buffer));
+assert.equal(csvRows([{sample_key:'abc',depth_mae_percent:1.25,undefined_value:null}]),'"sample_key","depth_mae_percent","undefined_value"\n"abc","1.25",""');
+assert.equal(color(100,0,100,'error').length,3);
+console.log('PASS: transport decoding, original-value NumPy serialization, CSV export and display palette.');
