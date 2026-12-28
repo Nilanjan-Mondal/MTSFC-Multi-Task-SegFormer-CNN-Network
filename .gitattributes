@@ -1,0 +1,7 @@
+# Preserve verified original research source files
+original_model/roadcare_v3_core.py -text
+original_model/evaluate_roadcare_v3_depth_percentage_clean.py -text
+
+# Preserve trained model checkpoints
+*.pth binary
+*.pt binary
